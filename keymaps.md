@@ -39,6 +39,20 @@
 | `<leader>fg` | n | Find git files | `lua/plugins/which-key.lua` |
 | `<leader>fw` | n | Search word under cursor | `lua/plugins/which-key.lua` |
 
+## AI (Sidekick)
+
+| Keymap | Mode | Description | Source |
+|--------|------|-------------|--------|
+| `<leader>aa` | n | Toggle the AI CLI side panel | `lua/plugins/coding/sidekick.lua` |
+| `<leader>ac` | n | Toggle a Claude session (focused) | `lua/plugins/coding/sidekick.lua` |
+| `<leader>as` | n | Select which CLI tool to run | `lua/plugins/coding/sidekick.lua` |
+| `<leader>ad` | n | Detach the current CLI session | `lua/plugins/coding/sidekick.lua` |
+| `<leader>ap` | n, x | Select a predefined prompt | `lua/plugins/coding/sidekick.lua` |
+| `<leader>ab` | n | Send the current file (buffer) as context | `lua/plugins/coding/sidekick.lua` |
+| `<leader>at` | n, x | Send "this" (context under cursor) | `lua/plugins/coding/sidekick.lua` |
+| `<leader>av` | x | Send the visual selection | `lua/plugins/coding/sidekick.lua` |
+| `<C-.>` | n, t, i, x | Focus the Sidekick CLI window | `lua/plugins/coding/sidekick.lua` |
+
 ## LSP (Active when LSP attached)
 
 | Keymap | Mode | Description | Source |

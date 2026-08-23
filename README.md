@@ -3,7 +3,10 @@ Recreate a lot of what I like with LazyVim but from scratch, gain a deeper under
 
 ## Plugins
 1. **Searching**
-    1. `telescope` - Quick searching with `fzf` and `rg`.
+    1. `telescope` - Quick searching with `fzf` and `rg`. The `fzf-native`
+       sorter is loaded so pickers understand fzf's extended syntax
+       (`term$` suffix, `^term` prefix, `'term` exact, `!term` inverse,
+       `a | b` OR).
     2. `flash` - Sets it up for tag based searching. 
 2. **Language Support**
     1. `conform` - Sets it up to enable a quick format based on a specified formatter (*such as `stylua` for lua files*.).
@@ -13,6 +16,11 @@ Recreate a lot of what I like with LazyVim but from scratch, gain a deeper under
     1. `kanagawa` - Color Scheme of choice.
     2. `neo-tree` - UI for file explorer to replace `netrw`. 
     3. `which-key` - Major help figuring out and remembering key-binds!  
+4. **AI**
+    1. `sidekick` - Runs any AI CLI (Claude, Copilot, Gemini, Grok, …) in a
+       side panel and pipes editor context to it. Keys live under the
+       `<leader>a` group; `<leader>ac` toggles Claude specifically. Requires
+       the relevant CLI tool installed on your `PATH`.
 
 ----
 
