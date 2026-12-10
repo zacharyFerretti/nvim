@@ -1,6 +1,18 @@
 return {
   "nvim-telescope/telescope.nvim",
   tag = "v0.2.1",
+  cmd = "Telescope",
+  keys = {
+    -- <leader>s: search (LazyVim layout); <leader>f* finders live in which-key.lua
+    { "<leader>sd", "<cmd>Telescope diagnostics bufnr=0<CR>", desc = "Buffer Diagnostics" },
+    { "<leader>sD", "<cmd>Telescope diagnostics<CR>", desc = "Workspace Diagnostics" },
+    { "<leader>sh", "<cmd>Telescope help_tags<CR>", desc = "Help Pages" },
+    { "<leader>sk", "<cmd>Telescope keymaps<CR>", desc = "Keymaps" },
+    { "<leader>sm", "<cmd>Telescope marks<CR>", desc = "Marks" },
+    { "<leader>sR", "<cmd>Telescope resume<CR>", desc = "Resume Last Search" },
+    { '<leader>s"', "<cmd>Telescope registers<CR>", desc = "Registers" },
+    { "<leader>sb", "<cmd>Telescope current_buffer_fuzzy_find<CR>", desc = "Search Buffer" },
+  },
   dependencies = {
     "nvim-lua/plenary.nvim",
     {

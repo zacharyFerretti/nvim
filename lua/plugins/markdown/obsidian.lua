@@ -13,7 +13,8 @@ local function get_vault_path()
 end
 
 return {
-  "epwalsh/obsidian.nvim",
+  -- Community-maintained fork; epwalsh/obsidian.nvim is no longer maintained
+  "obsidian-nvim/obsidian.nvim",
   version = "*", -- recommended, use latest release instead of latest commit
   lazy = true,
   ft = "markdown",
@@ -22,6 +23,8 @@ return {
     "nvim-lua/plenary.nvim",
   },
   opts = {
+    -- New-style commands: `:Obsidian search` instead of `:ObsidianSearch`
+    legacy_commands = false,
     workspaces = {
       {
         name = "sync",

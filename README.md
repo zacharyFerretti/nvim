@@ -16,6 +16,11 @@ Recreate a lot of what I like with LazyVim but from scratch, gain a deeper under
     1. `kanagawa` - Color Scheme of choice.
     2. `neo-tree` - UI for file explorer to replace `netrw`. 
     3. `which-key` - Major help figuring out and remembering key-binds!  
+    4. `snacks.nvim` - Smooth scrolling, animated indent scope, dimming, zen
+       mode, lazygit, terminal, `vim.ui.input/select`, and the `<leader>u` toggles.
+    5. `smear-cursor` - Animated cursor trail on jumps (`<leader>uM` toggles).
+    6. `gitsigns`, `mini.ai`/`mini.surround`/`mini.pairs`, `treesitter-textobjects`,
+       `treesitter-context`, `grug-far`, `persistence` - LazyVim's editing set.
 4. **AI**
     1. `sidekick` - Runs any AI CLI (Claude, Copilot, Gemini, Grok, …) in a
        side panel and pipes editor context to it. Keys live under the
@@ -53,12 +58,15 @@ for each language enabled in `lua/config/languages.lua`:
 | Go                    | `gopls`         | Go             |
 | Python                | `pyright`       | Node           |
 | Rust                  | `rust_analyzer` | Rust           |
-| TypeScript/JavaScript | `ts_ls`         | Node           |
+| TypeScript/JavaScript | `ts_ls`, `eslint` | Node         |
 | Java                  | `jdtls`         | Java JDK       |
 
 ### Formatters
-Formatters must be installed on your system (conform.nvim does not auto-install
-them). Each is only used when its language is enabled:
+Formatters are installed automatically through Mason (`mason-tool-installer`)
+for each enabled language, except `rustfmt`, which comes from rustup. The install
+commands below are only needed if you'd rather manage them yourself. Files are
+formatted on save (except markdown); toggle with `<leader>uf` (global) or
+`<leader>uF` (buffer).
 
 | Language   | Formatter            | Install Command                          |
 |------------|----------------------|------------------------------------------|

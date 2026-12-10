@@ -15,19 +15,31 @@ local M = {}
 -- Every language defaults to enabled here so a fully-equipped machine (no local
 -- override file) behaves exactly as before. Disable per machine via the override.
 M.registry = {
-  lua        = { enabled = true, lsp = "lua_ls",        fmt = { lua = { "stylua" } },                 ts = { "lua" } },
-  bash       = { enabled = true, lsp = nil,             fmt = { sh = { "shfmt" } },                    ts = { "bash" } },
-  markdown   = { enabled = true, lsp = "marksman",      fmt = { markdown = { "prettier" } },           ts = { "markdown", "markdown_inline" } },
-  json       = { enabled = true, lsp = "jsonls",        fmt = { json = { "prettier" } },               ts = { "json" } },
-  css        = { enabled = true, lsp = "cssls",         fmt = { css = { "prettier" } },                ts = { "css" } },
-  html       = { enabled = true, lsp = "html",          fmt = { html = { "prettier" } },               ts = { "html" } },
-  go         = { enabled = true, lsp = "gopls",         fmt = { go = { "gofumpt" } },                  ts = { "go", "gomod", "gosum" } },
-  python     = { enabled = true, lsp = "pyright",       fmt = { python = { "black" } },                ts = { "python" } },
-  rust       = { enabled = true, lsp = "rust_analyzer", fmt = { rust = { "rustfmt" } },                ts = { "rust" } },
-  typescript = { enabled = true, lsp = "ts_ls",         fmt = {},                                      ts = { "javascript", "typescript" } },
-  java       = { enabled = true, lsp = "jdtls",         fmt = { java = { "google-java-format" } },      ts = { "java" } },
-  kotlin     = { enabled = true, lsp = nil,             fmt = { kotlin = { "ktlint" } },               ts = {} },
-  sql        = { enabled = true, lsp = nil,             fmt = { sql = { "sql_formatter" } },           ts = {} },
+  lua        = { enabled = true, lsp = "lua_ls",              fmt = { lua = { "stylua" } },                 tools = { "stylua" },             ts = { "lua", "luadoc" } },
+  bash       = { enabled = true, lsp = nil,                   fmt = { sh = { "shfmt" } },                    tools = { "shfmt" },              ts = { "bash" } },
+  markdown   = { enabled = true, lsp = "marksman",            fmt = { markdown = { "prettier" } },           tools = { "prettier" },           ts = { "markdown", "markdown_inline" } },
+  json       = { enabled = true, lsp = "jsonls",              fmt = { json = { "prettier" } },               tools = { "prettier" },           ts = { "json" } },
+  css        = { enabled = true, lsp = "cssls",               fmt = { css = { "prettier" } },                tools = { "prettier" },           ts = { "css" } },
+  html       = { enabled = true, lsp = "html",                fmt = { html = { "prettier" } },               tools = { "prettier" },           ts = { "html" } },
+  go         = { enabled = true, lsp = "gopls",               fmt = { go = { "gofumpt" } },                  tools = { "gofumpt" },            ts = { "go", "gomod", "gosum" } },
+  python     = { enabled = true, lsp = "pyright",             fmt = { python = { "black" } },                tools = { "black" },              ts = { "python" } },
+  -- rustfmt ships with rustup, so there is no mason package for it.
+  rust       = { enabled = true, lsp = "rust_analyzer",       fmt = { rust = { "rustfmt" } },                tools = {},                       ts = { "rust" } },
+  typescript = {
+    enabled = true,
+    lsp = { "ts_ls", "eslint" },
+    fmt = {
+      javascript = { "prettier" },
+      javascriptreact = { "prettier" },
+      typescript = { "prettier" },
+      typescriptreact = { "prettier" },
+    },
+    tools = { "prettier" },
+    ts = { "javascript", "typescript", "tsx", "jsdoc" },
+  },
+  java       = { enabled = true, lsp = "jdtls",               fmt = { java = { "google-java-format" } },      tools = { "google-java-format" }, ts = { "java" } },
+  kotlin     = { enabled = true, lsp = nil,                   fmt = { kotlin = { "ktlint" } },               tools = { "ktlint" },             ts = {} },
+  sql        = { enabled = true, lsp = nil,                   fmt = { sql = { "sql_formatter" } },           tools = { "sql-formatter" },      ts = {} },
 }
 
 -- Merge in per-machine overrides: a table of { <language> = <bool> }.
@@ -60,8 +72,9 @@ end
 M.lsp_servers = function()
   local servers = {}
   for _, spec in pairs(enabled_specs()) do
-    if spec.lsp then
-      servers[#servers + 1] = spec.lsp
+    -- `lsp` is either a single server name or a list of them.
+    for _, server in ipairs(type(spec.lsp) == "table" and spec.lsp or { spec.lsp }) do
+      servers[#servers + 1] = server
     end
   end
   return servers
@@ -78,10 +91,35 @@ M.formatters_by_ft = function()
   return by_ft
 end
 
+-- Runtime Mason needs to install a tool. Tools whose runtime is missing are
+-- skipped, so a machine without Node/Python/Go doesn't error on every start.
+local tool_requires = {
+  prettier = "npm",
+  ["sql-formatter"] = "npm",
+  black = "python3",
+  gofumpt = "go",
+}
+
+-- Mason package names for the formatters of every enabled language (for
+-- mason-tool-installer), de-duplicated.
+M.mason_tools = function()
+  local seen, tools = {}, {}
+  for _, spec in pairs(enabled_specs()) do
+    for _, tool in ipairs(spec.tools or {}) do
+      local runtime = tool_requires[tool]
+      if not seen[tool] and (not runtime or vim.fn.executable(runtime) == 1) then
+        seen[tool] = true
+        tools[#tools + 1] = tool
+      end
+    end
+  end
+  return tools
+end
+
 -- Every treesitter parser (highlighting stays on even for disabled languages),
--- plus editor essentials.
+-- plus editor essentials (regex/query/diff are used by noice and lsp docs).
 M.treesitter_parsers = function()
-  local seen, parsers = {}, { "vim", "vimdoc" }
+  local seen, parsers = {}, { "vim", "vimdoc", "query", "regex", "diff", "toml", "yaml" }
   for _, p in ipairs(parsers) do
     seen[p] = true
   end

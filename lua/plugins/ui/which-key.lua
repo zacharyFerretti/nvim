@@ -119,6 +119,13 @@ return {
       { "<leader>u", group = "UI" },
       { "<leader>up", icon = { icon = "", color = "cyan" } },
       { "<leader>c", group = "Code" },
+      { "<leader>g", group = "Git", icon = { icon = "\u{e702}", color = "orange" } },
+      { "<leader>gh", group = "Hunks" },
+      { "<leader>s", group = "Search", icon = { icon = "\u{f002}", color = "purple" } },
+      { "<leader>q", group = "Session/Quit" },
+      { "gs", group = "Surround" },
+      { "[", group = "Prev" },
+      { "]", group = "Next" },
     })
   end,
 }

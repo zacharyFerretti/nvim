@@ -83,8 +83,12 @@ local function preview_image_under_cursor()
     return
   end
 
-  local buf_dir = vim.fn.expand("%:p:h")
-  local full_path = vim.fn.resolve(buf_dir .. "/" .. path)
+  local full_path
+  if path:sub(1, 1) == "/" or path:sub(1, 1) == "~" then
+    full_path = vim.fn.resolve(vim.fn.expand(path))
+  else
+    full_path = vim.fn.resolve(vim.fn.expand("%:p:h") .. "/" .. path)
+  end
 
   if vim.fn.filereadable(full_path) == 0 then
     vim.notify("Image not found: " .. full_path, vim.log.levels.ERROR)

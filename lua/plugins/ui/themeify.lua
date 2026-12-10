@@ -3,7 +3,7 @@ return {
     "lmantw/themify.nvim",
     lazy = false,
     priority = 999,
-    config = {
+    opts = {
       "sho-87/kanagawa-paper.nvim",
       "catppuccin/nvim",
       "sainnhe/gruvbox-material",

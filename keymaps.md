@@ -89,3 +89,86 @@
 | `<leader>m5` | n | Make line a level 5 header (`#####`) | `lua/plugins/nvim-md.lua` |
 | `<leader>m6` | n | Make line a level 6 header (`######`) | `lua/plugins/nvim-md.lua` |
 | `<leader>mt` | n | Insert todo checkbox (`- [ ] `) | `lua/plugins/nvim-md.lua` |
+
+## LazyVim-style Additions
+
+### Core (`lua/core/keymaps.lua`)
+
+| Keymap | Mode | Description |
+|--------|------|-------------|
+| `<C-h/j/k/l>` | n | Move between windows |
+| `<C-Up/Down/Left/Right>` | n | Resize window |
+| `<A-j>` / `<A-k>` | n, i, v | Move line(s) down / up |
+| `<C-s>` | n, i, x, s | Save file |
+| `<` / `>` | x | Indent and keep selection |
+| `]e` / `[e`, `]w` / `[w` | n | Next / prev error, warning |
+| `<leader>l` | n | Lazy |
+| `<leader>qq` | n | Quit all |
+
+### LSP (when attached)
+
+| Keymap | Mode | Description |
+|--------|------|-------------|
+| `gI` / `gy` / `gD` | n | Implementation / type definition / declaration |
+| `gK` | n | Signature help |
+| `<leader>cR` | n | Rename file (updates imports) |
+| `<leader>ss` / `<leader>sS` | n | Document / workspace symbols |
+
+### Search (`<leader>s`)
+
+| Keymap | Mode | Description |
+|--------|------|-------------|
+| `<leader>sr` | n, x | Search and replace (grug-far) |
+| `<leader>sd` / `<leader>sD` | n | Buffer / workspace diagnostics |
+| `<leader>sh` / `<leader>sk` / `<leader>sm` | n | Help / keymaps / marks |
+| `<leader>sb` / `<leader>s"` / `<leader>sR` | n | Search buffer / registers / resume |
+| `<leader>snl/snh/sna/snd`, `<leader>n` | n | Noice last / history / all / dismiss |
+
+### Git (`<leader>g`)
+
+| Keymap | Mode | Description |
+|--------|------|-------------|
+| `<leader>gg` / `<leader>gl` / `<leader>gf` | n | Lazygit / log / file history |
+| `<leader>gb` / `<leader>gB` | n | Blame line / open in browser |
+| `]h` / `[h`, `]H` / `[H` | n | Next / prev hunk, last / first |
+| `<leader>ghs` / `ghr` | n, x | Stage (or unstage) / reset hunk |
+| `<leader>ghS` / `ghR` | n | Stage buffer / reset buffer |
+| `<leader>ghp` / `ghb` / `ghB` | n | Preview hunk / blame line / blame buffer |
+| `<leader>ghd` / `ghD` | n | Diff this / diff against `~` |
+| `ih` | o, x | Hunk text object |
+
+### Editing
+
+| Keymap | Mode | Description |
+|--------|------|-------------|
+| `gsa` / `gsd` / `gsr` | n, x | Add / delete / replace surrounding |
+| `af`/`if`, `ac`/`ic`, `ao`/`io`, `at`/`it`, `au`/`iu`, `ag` | o, x | Function, class, block, tag, call, buffer text objects |
+| `ii` / `ai` | o, x | Scope (indent) text object |
+| `]f`/`[f`, `]c`/`[c`, `]a`/`[a` (+ uppercase for end) | n, x, o | Next / prev function, class, parameter |
+| `]]` / `[[` | n | Next / prev LSP reference |
+| `<C-/>` | n, t | Toggle terminal |
+| `<leader>bd` | n | Delete buffer (keeps window) |
+| `<leader>.` / `<leader>S` | n | Scratch buffer / select scratch |
+
+### Sessions (`<leader>q`)
+
+| Keymap | Mode | Description |
+|--------|------|-------------|
+| `<leader>qs` / `<leader>qS` / `<leader>ql` | n | Restore / select / restore last session |
+| `<leader>qd` | n | Don't save current session |
+
+### UI Toggles (`<leader>u`)
+
+| Keymap | Description |
+|--------|-------------|
+| `<leader>uf` / `<leader>uF` | Format on save (global / buffer) |
+| `<leader>ui` | Indent guides (snacks, animated scope) |
+| `<leader>uS` / `<leader>ua` | Smooth scroll / all animations |
+| `<leader>uD` / `<leader>uz` / `<leader>uZ`, `<leader>wm` | Dim / zen / zoom |
+| `<leader>uM` | Smear cursor |
+| `<leader>uC` | Treesitter context |
+| `<leader>uG` | Git signs |
+| `<leader>ud` / `<leader>uh` | Diagnostics / inlay hints |
+| `<leader>uw` / `<leader>us` / `<leader>uc` | Wrap / spell / conceal |
+| `<leader>ul` / `<leader>uL` / `<leader>uU` | Line numbers / relative numbers / treesitter |
+| `<leader>uW` | LSP word highlights |

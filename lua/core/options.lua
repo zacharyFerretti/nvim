@@ -16,6 +16,32 @@ vim.opt.fillchars = { eob = " " }
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.termguicolors = true
+vim.opt.cursorline = true
+vim.opt.laststatus = 3 -- one global statusline (lualine)
+vim.opt.showmode = false -- lualine shows the mode
+vim.opt.pumheight = 10
+vim.opt.pumblend = 10
+vim.opt.winminwidth = 5
+vim.opt.smoothscroll = true
+vim.opt.scrolloff = 4
+vim.opt.sidescrolloff = 8
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+vim.opt.splitkeep = "screen"
+
+-- Editing (LazyVim defaults)
+vim.opt.mouse = "a"
+vim.opt.undofile = true
+vim.opt.undolevels = 10000
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.inccommand = "nosplit" -- live preview of :s
+vim.opt.confirm = true -- ask to save instead of failing on :q
+vim.opt.shiftround = true
+vim.opt.virtualedit = "block"
+vim.opt.jumpoptions = "view"
+vim.opt.updatetime = 200
+vim.opt.completeopt = "menu,menuone,noselect"
 
 -- Conceal level for Obsidian advanced syntax highlighting
 vim.opt.conceallevel = 1
@@ -26,8 +52,9 @@ vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99
 vim.opt.foldenable = true
 
--- Session options for auto-session
-vim.opt.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
+-- Session options for persistence.nvim (no blank/terminal: neo-tree and
+-- terminal windows don't restore cleanly)
+vim.opt.sessionoptions = "buffers,curdir,folds,help,tabpages,winsize,winpos,globals,skiprtp,localoptions"
 
 -- Lua indent (match stylua 2-space default)
 vim.api.nvim_create_autocmd('FileType', {

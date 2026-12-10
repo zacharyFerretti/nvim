@@ -8,7 +8,9 @@ return {
       segments = {
         { text = { builtin.foldfunc }, click = "v:lua.ScFa" },
         {
-          sign = { namespace = { "diagnostic/signs" }, maxwidth = 1, auto = true },
+          -- "diagnostic.signs" matches both the old "diagnostic/signs" and Neovim 0.12's
+          -- "nvim.<ns>.diagnostic.signs" namespace names
+          sign = { namespace = { "diagnostic.signs" }, maxwidth = 1, auto = true },
           click = "v:lua.ScSa",
         },
         {
